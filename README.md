@@ -148,3 +148,18 @@ Cada caso de uso se desarrolló en su rama `CU<Funcionalidad><Integrante>` y se 
 | Integrante | Ajustes | Pull Request |
 |---|---|---|
 | Leandro Enrique | Pedidos tomados por el cajero con la caja abierta, caja con totales automáticos (abrir, cerrar, reanudar), liquidación de sueldo en una sección propia, platos sin nombres repetidos y reactivación de platos dados de baja, y correcciones en los reportes del responsable | [#22](https://github.com/LeanEnrique/OO2-Hito-2-Epicentro-Gourmet/pull/22) |
+
+## ApiRest - Hito 3
+
+Rama de integración: `api-rest`.
+
+### Platos - Leandro Enrique (@LeanEnrique)
+
+Controlador: `controllers/api/PlatoRestController.java`. Los endpoints devuelven JSON y operan sobre la unidad del responsable autenticado.
+
+| Método | Endpoint | Descripción | Responsable | PR |
+|---|---|---|---|---|
+| POST | `/api/platos` | Crea un plato con nombre, precio y costo | Leandro Enrique | [#23](https://github.com/LeanEnrique/OO2-Hito-2-Epicentro-Gourmet/pull/23) |
+| GET | `/api/platos` | Filtra platos activos por `nombre`, `precioMin` y `precioMax`, combinables y opcionales | Leandro Enrique | [#23](https://github.com/LeanEnrique/OO2-Hito-2-Epicentro-Gourmet/pull/23) |
+
+Con la aplicación iniciada, abrir [Swagger UI](http://localhost:8080/swagger-ui/index.html), pulsar **Authorize** con `carla` / `1234` y usar **Try it out → Execute** para probar los endpoints.
