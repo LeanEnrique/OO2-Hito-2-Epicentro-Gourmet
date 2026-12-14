@@ -124,6 +124,28 @@ INSERT IGNORE INTO plato (id, nombre, precio, costo, unidad_id, activo) VALUES
 (9, 'Hamburguesa vegana', 9000, 3800, 1, 0),
 (10, 'Humita', 6500, 2500, 2, 1);
 
+-- La Burguesía: cinco platos adicionales para probar los filtros de la API.
+-- IDs automáticos para no colisionar con platos creados desde la aplicación.
+INSERT INTO plato (nombre, precio, costo, unidad_id, activo)
+SELECT 'Hamburguesa doble', 11000, 4800, 1, 1
+WHERE NOT EXISTS (SELECT 1 FROM plato WHERE unidad_id = 1 AND LOWER(nombre) = LOWER('Hamburguesa doble'));
+
+INSERT INTO plato (nombre, precio, costo, unidad_id, activo)
+SELECT 'Hamburguesa con queso', 9500, 4000, 1, 1
+WHERE NOT EXISTS (SELECT 1 FROM plato WHERE unidad_id = 1 AND LOWER(nombre) = LOWER('Hamburguesa con queso'));
+
+INSERT INTO plato (nombre, precio, costo, unidad_id, activo)
+SELECT 'Papas con cheddar', 5500, 2000, 1, 1
+WHERE NOT EXISTS (SELECT 1 FROM plato WHERE unidad_id = 1 AND LOWER(nombre) = LOWER('Papas con cheddar'));
+
+INSERT INTO plato (nombre, precio, costo, unidad_id, activo)
+SELECT 'Hamburguesa con panceta', 10500, 4500, 1, 1
+WHERE NOT EXISTS (SELECT 1 FROM plato WHERE unidad_id = 1 AND LOWER(nombre) = LOWER('Hamburguesa con panceta'));
+
+INSERT INTO plato (nombre, precio, costo, unidad_id, activo)
+SELECT 'Aros de cebolla', 4500, 1600, 1, 1
+WHERE NOT EXISTS (SELECT 1 FROM plato WHERE unidad_id = 1 AND LOWER(nombre) = LOWER('Aros de cebolla'));
+
 -- Asignaciones nuevas
 -- Pablo trabajó en Invierno (aparece en "Dados de baja" de La Burguesía)
 -- Nicolás está asignado a Verano (le aparece como próximo festival)
