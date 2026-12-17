@@ -39,7 +39,7 @@ public class PlatoService {
 	}
 
 	@Transactional
-	public void crear(PlatoDTO dto, UnidadDeVenta unidad) {
+	public Plato crear(PlatoDTO dto, UnidadDeVenta unidad) {
 
 		validar(dto);
 
@@ -54,7 +54,17 @@ public class PlatoService {
 		plato.setUnidad(unidad);
 		plato.setActivo(true);
 
-		platoRepository.save(plato);
+		return platoRepository.save(plato);
+	}
+
+	public List<Plato> buscar(UnidadDeVenta unidad, String nombre, BigDecimal precioMin, BigDecimal precioMax) {
+		if (precioMin != null && precioMin.signum() < 0 || precioMax != null && precioMax.signum() < 0) {
+			throw new IllegalArgumentException("Los precios de búsqueda no pueden ser negativos");
+		}
+		if (precioMin != null && precioMax != null && precioMin.compareTo(precioMax) > 0) {
+			throw new IllegalArgumentException("El precio mínimo no puede superar al máximo");
+		}
+		return platoRepository.buscarActivos(unidad, nombre == null ? "" : nombre.trim(), precioMin, precioMax);
 	}
 
 	@Transactional
