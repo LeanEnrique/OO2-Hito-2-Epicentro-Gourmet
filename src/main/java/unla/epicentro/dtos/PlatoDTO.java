@@ -1,6 +1,7 @@
 package unla.epicentro.dtos;
 
 import java.math.BigDecimal;
+import io.swagger.v3.oas.annotations.media.Schema;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
@@ -8,6 +9,7 @@ import jakarta.validation.constraints.NotNull;
 
 public class PlatoDTO {
 
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY, description = "Generado automáticamente al crear el plato")
     private Long id;
 
     @NotBlank(message = "El nombre es obligatorio")
