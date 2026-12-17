@@ -1,12 +1,14 @@
 package unla.epicentro.dtos;
 
 import java.math.BigDecimal;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@JsonPropertyOrder({"id", "nombre", "precio", "costo"})
 public class PlatoDTO {
 
     @Schema(accessMode = Schema.AccessMode.READ_ONLY, description = "Generado automáticamente al crear el plato")
